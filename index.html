@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AbdelRahman Mohamed — Acquisitions Manager</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8c96e;
+      --dark: #0d0d0d;
+      --dark2: #141414;
+      --dark3: #1c1c1c;
+      --dark4: #242424;
+      --text: #e8e8e8;
+      --muted: #888;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #222;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 2px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3rem, 9vw, 7rem);
+      line-height: 1;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+    .hero-summary {
+      max-width: 640px;
+      margin: 2rem auto 0;
+      font-size: 1rem;
+      color: #aaa;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all .2s;
+      cursor: pointer;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: #000;
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+    }
+    .btn-outline:hover { background: var(--gold); color: #000; }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--dark3);
+      border-top: 1px solid #2a2a2a;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 2.5rem 2rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-number {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3rem);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 3rem;
+    }
+    .section-title span { color: var(--gold); }
+    .divider {
+      width: 60px; height: 4px;
+      background: var(--gold);
+      margin-bottom: 3rem;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--dark2); }
+    .timeline { display: flex; flex-direction: column; gap: 2rem; }
+    .job-card {
+      background: var(--dark3);
+      border: 1px solid #2a2a2a;
+      border-left: 4px solid var(--gold);
+      padding: 2rem;
+      border-radius: 2px;
+      transition: transform .2s, border-color .2s;
+    }
+    .job-card:hover { transform: translateX(6px); border-left-color: var(--gold-light); }
+    .job-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .job-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .job-company { color: var(--gold); font-size: 0.85rem; font-weight: 600; margin-top: 0.2rem; }
+    .job-date {
+      background: rgba(201,168,76,0.12);
+      border: 1px solid rgba(201,168,76,0.25);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .job-bullets { list-style: none; margin-top: 0.5rem; }
+    .job-bullets li {
+      position: relative;
+      padding-left: 1.2rem;
+      font-size: 0.9rem;
+      color: #bbb;
+      margin-bottom: 0.4rem;
+      line-height: 1.6;
+    }
+    .job-bullets li::before {
+      content: '▸';
+      position: absolute; left: 0;
+      color: var(--gold);
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--dark); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .skill-chip {
+      background: var(--dark3);
+      border: 1px solid #2a2a2a;
+      padding: 1rem 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text);
+      text-align: center;
+      border-radius: 2px;
+      transition: all .2s;
+    }
+    .skill-chip:hover {
+      background: rgba(201,168,76,0.12);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── EDUCATION & LANGUAGES ── */
+    #education { background: var(--dark2); }
+    .edu-lang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 640px) { .edu-lang-grid { grid-template-columns: 1fr; } }
+    .info-card {
+      background: var(--dark3);
+      border: 1px solid #2a2a2a;
+      border-top: 4px solid var(--gold);
+      padding: 2rem;
+      border-radius: 2px;
+    }
+    .info-card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .info-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .info-card p { color: var(--muted); font-size: 0.9rem; }
+    .lang-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+    .lang-name { font-weight: 700; font-size: 0.9rem; }
+    .lang-bar-wrap { flex: 1; height: 4px; background: #2a2a2a; margin: 0 1rem; border-radius: 2px; }
+    .lang-bar { height: 100%; background: var(--gold); border-radius: 2px; width: 100%; }
+    .lang-level { font-size: 0.75rem; color: var(--gold); font-weight: 700; letter-spacing: 1px; }
+
+    /* ── VOLUNTEER ── */
+    #volunteer { background: var(--dark); }
+    .volunteer-card {
+      background: var(--dark3);
+      border: 1px solid #2a2a2a;
+      border-left: 4px solid var(--gold);
+      padding: 2rem;
+      border-radius: 2px;
+    }
+    .volunteer-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .volunteer-card p { color: #bbb; font-size: 0.9rem; line-height: 1.7; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--dark2); text-align: center; }
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+    .contact-icon { color: var(--gold); font-size: 1.1rem; }
+    .contact-item a { color: #bbb; text-decoration: none; }
+    .contact-item a:hover { color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: #444;
+      border-top: 1px solid #1e1e1e;
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .stats-bar { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">AM</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div>
+    <div class="hero-tag">Available for Hire</div>
+    <h1 class="hero-name">AbdelRahman<br><span>Mohamed</span></h1>
+    <p class="hero-title">Acquisitions Manager &amp; Sales Professional</p>
+    <p class="hero-summary">
+      A highly motivated professional with a proven track record in real estate acquisitions,
+      sales, and marketing. Known for closing deals, driving revenue, and building lasting
+      client relationships across remote and fast-paced environments.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-gold">View My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat fade-up">
+    <span class="stat-number">$500K+</span>
+    <span class="stat-label">Assignment Fees</span>
+  </div>
+  <div class="stat fade-up">
+    <span class="stat-number">5+</span>
+    <span class="stat-label">Years Experience</span>
+  </div>
+  <div class="stat fade-up">
+    <span class="stat-number">4</span>
+    <span class="stat-label">Companies</span>
+  </div>
+  <div class="stat fade-up">
+    <span class="stat-number">2</span>
+    <span class="stat-label">Languages</span>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label fade-up">Career History</p>
+    <h2 class="section-title fade-up">Work <span>Experience</span></h2>
+    <div class="divider fade-up"></div>
+    <div class="timeline">
+
+      <div class="job-card fade-up">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Acquisition Manager</div>
+            <div class="job-company">Luxe Home Offer — Remote</div>
+          </div>
+          <span class="job-date">Aug 2024 – Oct 2025</span>
+        </div>
+        <ul class="job-bullets">
+          <li>Achieved over $500K+ in assignment fees through strategic deal closing.</li>
+          <li>Worked side by side with disposition and transaction teams to ensure lead closures.</li>
+          <li>Improved renegotiating offers and counteroffers while understanding buyers' needs.</li>
+          <li>Coordinated due diligence efforts among various departments, ensuring efficient information gathering.</li>
+          <li>Gained deep understanding of real estate transactions and dispositions.</li>
+        </ul>
+      </div>
+
+      <div class="job-card fade-up">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Sales Representative</div>
+            <div class="job-company">Event Sales Agency — Remote</div>
+          </div>
+          <span class="job-date">Jan 2024 – Aug 2024</span>
+        </div>
+        <ul class="job-bullets">
+          <li>Introduced company products/services and generated qualified interest.</li>
+          <li>Developed and delivered compelling sales presentations to showcase product value.</li>
+          <li>Closed sales by obtaining signed contracts and purchase orders.</li>
+          <li>Ensured smooth transitions to the delivery and implementation phase.</li>
+        </ul>
+      </div>
+
+      <div class="job-card fade-up">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Acquisition Manager</div>
+            <div class="job-company">REI Call Center — Remote</div>
+          </div>
+          <span class="job-date">Aug 2022 – Jan 2024</span>
+        </div>
+        <ul class="job-bullets">
+          <li>Promoted strong team communication to ensure smooth lead flow and maximize conversion rates.</li>
+          <li>Worked closely with data and calling teams to fully understand the lead cycle from generation to closing.</li>
+          <li>Assisted new clients in managing their CRMs and advised on sales process optimization.</li>
+        </ul>
+      </div>
+
+      <div class="job-card fade-up">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Acquisition Manager</div>
+            <div class="job-company">Proper Business Solution</div>
+          </div>
+          <span class="job-date">Jan 2022 – Aug 2022</span>
+        </div>
+        <ul class="job-bullets">
+          <li>Oversaw the due diligence process for all acquisitions.</li>
+          <li>Cultivated relationships with professionals and stakeholders to enhance acquisition opportunities.</li>
+          <li>Ensured compliance with all legal and regulatory requirements throughout the acquisition process.</li>
+        </ul>
+      </div>
+
+      <div class="job-card fade-up">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Marketing Specialist</div>
+            <div class="job-company">Proper Business Solution</div>
+          </div>
+          <span class="job-date">Oct 2021 – Jan 2022</span>
+        </div>
+        <ul class="job-bullets">
+          <li>Developed comprehensive marketing plans aligned with overall business objectives.</li>
+          <li>Identified and segmented target markets to tailor strategies for different audience segments.</li>
+          <li>Collaborated with cross-functional teams including sales, product development, and customer support.</li>
+        </ul>
+      </div>
+
+      <div class="job-card fade-up">
+        <div class="job-header">
+          <div>
+            <div class="job-title">Tech-Solve Participant</div>
+            <div class="job-company">SCCI — Dokki</div>
+          </div>
+          <span class="job-date">Apr 2021 – Aug 2022</span>
+        </div>
+        <ul class="job-bullets">
+          <li>Actively participated in organizing and conducting workshops across five programs.</li>
+          <li>Secured first place at the closing event, showcasing leadership and effective collaboration.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label fade-up">What I Bring</p>
+    <h2 class="section-title fade-up">Core <span>Skills</span></h2>
+    <div class="divider fade-up"></div>
+    <div class="skills-grid">
+      <div class="skill-chip fade-up">Communication</div>
+      <div class="skill-chip fade-up">Leadership</div>
+      <div class="skill-chip fade-up">Negotiation</div>
+      <div class="skill-chip fade-up">CRM Management</div>
+      <div class="skill-chip fade-up">Lead Generation</div>
+      <div class="skill-chip fade-up">Sales Presentations</div>
+      <div class="skill-chip fade-up">Deal Closing</div>
+      <div class="skill-chip fade-up">Due Diligence</div>
+      <div class="skill-chip fade-up">Project Management</div>
+      <div class="skill-chip fade-up">Time Management</div>
+      <div class="skill-chip fade-up">Problem-Solving</div>
+      <div class="skill-chip fade-up">Adaptability</div>
+      <div class="skill-chip fade-up">Teamwork</div>
+      <div class="skill-chip fade-up">Attention to Detail</div>
+      <div class="skill-chip fade-up">Market Research</div>
+      <div class="skill-chip fade-up">Stakeholder Relations</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & LANGUAGES -->
+<section id="education">
+  <div class="container">
+    <p class="section-label fade-up">Background</p>
+    <h2 class="section-title fade-up">Education &amp; <span>Languages</span></h2>
+    <div class="divider fade-up"></div>
+    <div class="edu-lang-grid">
+
+      <div class="info-card fade-up">
+        <p class="info-card-title">Education</p>
+        <h3>Computer Science</h3>
+        <p>Bachelor's Degree</p>
+        <p style="margin-top:0.3rem;">Cairo University — Cairo</p>
+      </div>
+
+      <div class="info-card fade-up">
+        <p class="info-card-title">Languages</p>
+        <div class="lang-item">
+          <span class="lang-name">Arabic</span>
+          <div class="lang-bar-wrap"><div class="lang-bar"></div></div>
+          <span class="lang-level">C2</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">English</span>
+          <div class="lang-bar-wrap"><div class="lang-bar"></div></div>
+          <span class="lang-level">C2</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="volunteer">
+  <div class="container">
+    <p class="section-label fade-up">Giving Back</p>
+    <h2 class="section-title fade-up">Volunteer <span>Work</span></h2>
+    <div class="divider fade-up"></div>
+    <div class="volunteer-card fade-up">
+      <h3>Resala Charity Organization</h3>
+      <p>
+        Volunteered and interacted with a diverse group of individuals, fostering new friendships
+        and community connections. Focused on assisting people in fulfilling their needs and
+        bringing positive impact to their lives — one of the most personally rewarding experiences
+        of my career.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label fade-up">Let's Connect</p>
+    <h2 class="section-title fade-up">Get In <span>Touch</span></h2>
+    <div class="divider fade-up" style="margin: 0 auto 2rem;"></div>
+    <p class="fade-up" style="color:#aaa; max-width:500px; margin: 0 auto;">
+      Open to new opportunities. Whether you have a role in mind or just want to connect — reach out.
+    </p>
+    <div class="contact-info fade-up">
+      <div class="contact-item">
+        <span class="contact-icon">✉</span>
+        <a href="mailto:jacobdawson990@gmail.com">jacobdawson990@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">✆</span>
+        <a href="tel:+01115388503">+011 1538 8503</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">⌖</span>
+        <span>Giza, Egypt</span>
+      </div>
+    </div>
+    <div style="margin-top:2.5rem;" class="fade-up">
+      <a href="mailto:jacobdawson990@gmail.com" class="btn btn-gold">Send Me an Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AbdelRahman Mohamed. All rights reserved.</p>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Counter animation for stats
+  function animateCounter(el, target, prefix = '', suffix = '') {
+    let current = 0;
+    const step = Math.ceil(target / 40);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = prefix + current.toLocaleString() + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 40);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const nums = e.target.querySelectorAll('.stat-number');
+        nums[0] && animateCounter(nums[0], 500, '$', 'K+');
+        nums[1] && animateCounter(nums[1], 5, '', '+');
+        nums[2] && animateCounter(nums[2], 4, '', '');
+        nums[3] && animateCounter(nums[3], 2, '', '');
+        statsObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const statsBar = document.querySelector('.stats-bar');
+  if (statsBar) statsObserver.observe(statsBar);
+</script>
+</body>
+</html>
